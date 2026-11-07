@@ -138,18 +138,21 @@
   body .usermenu { padding: 0; } /* profile: one border around the tabs, not two */
   body .usermenu ul.navigation { margin: 0; border: 0; }
   #slider h2 { overflow-wrap: anywhere; }
+  /* profile Statistics: the four fixed-width columns stack full width, divided like groups */
+  body .statistics .floatleft { float: none; width: auto; }
+  body .statistics .floatleft + .floatleft { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
   /* profile: avatar and its links above the tabs instead of beside them */
   body .leftbar { float: none; display: flex; align-items: center; gap: 12px; margin-bottom: var(--gap); }
   body .leftbar img { max-width: 120px; height: auto; }
   body .leftbar ul { margin: 0; }
   /* edit profile: label above field in every section's table (`.hide` still hides rows) */
-  #slider .panel table, #slider .panel table > tbody { display: block; }
-  #slider .panel table > tbody > tr:not(.hide) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; }
-  #slider .panel table > tbody > tr > td { display: block; width: auto; padding: 0; border: 0; text-align: left; }
-  #slider .panel table > tbody > tr > td.label { flex: 1 1 100%; white-space: normal; }
-  #slider .panel table > tbody > tr > td:not(.label) { flex: 1 1 100%; min-width: 0; }
-  #slider .panel :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button], [type=hidden], [name=score]), textarea) { width: 100%; }
-  #slider .panel select { max-width: 100%; }
+  #slider .panel[id$=".editprofile"] table, #slider .panel[id$=".editprofile"] table > tbody { display: block; }
+  #slider .panel[id$=".editprofile"] table > tbody > tr:not(.hide) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; }
+  #slider .panel[id$=".editprofile"] table > tbody > tr > td { display: block; width: auto; padding: 0; border: 0; text-align: left; }
+  #slider .panel[id$=".editprofile"] table > tbody > tr > td.label { flex: 1 1 100%; white-space: normal; }
+  #slider .panel[id$=".editprofile"] table > tbody > tr > td:not(.label) { flex: 1 1 100%; min-width: 0; }
+  #slider .panel[id$=".editprofile"] :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button], [type=hidden], [name=score]), textarea) { width: 100%; }
+  #slider .panel[id$=".editprofile"] select { max-width: 100%; }
   /* password strength meter: the site sizes its track in px */
   #slider .password_strength_container { max-width: 100%; overflow: hidden; }
 

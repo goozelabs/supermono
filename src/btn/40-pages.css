@@ -49,6 +49,20 @@ td.forum_name { width: 50%; }
 td.last_post { width: 30%; }
 td.topics, td.posts { width: 1%; text-align: right; }
 
+/* Profile Info tab, Statistics: lists of "Label: value" lines. Label and value share one
+   text node, so they can't be styled apart. Blank `li.space` rows become hairline group
+   dividers; the ">" sub-rows (bonus rates, last 5 viewed) are indented and muted. */
+.statistics ul.nobullet { margin: 0; font-variant-numeric: tabular-nums; }
+.statistics li { padding: 1px 0; }
+.statistics li.space { height: 0; margin: 6px 0; padding: 0; border-top: 1px solid var(--line); }
+.statistics li.space + li.space { display: none; }
+.statistics li:has(> a[href*="bonus.php"]) + li:not(.space),
+.statistics li:has(> a[href*="bonus.php"]) + li:not(.space) + li:not(.space),
+.statistics li:has(> a[href*="bonus.php"]) + li:not(.space) + li:not(.space) + li:not(.space) { padding-left: 12px; color: var(--fg-muted); }
+/* last 5 viewed: the ">" is the row's only text, so hide it and keep the link */
+.statistics li:has(> a[class*="permission_"]) { padding-left: 12px; font-size: 0; }
+.statistics li:has(> a[class*="permission_"]) > a { font-size: var(--fs); }
+
 /* Edit profile: coda-slider panels (`#slider .panel`; ids like `section4.editprofile`) are
    a fixed 580px inside an overflow:hidden strip, so anything wider is cut off. The IRC key
    input (size=70) and the Paranoia select's long options pushed their tables past 580px. */
