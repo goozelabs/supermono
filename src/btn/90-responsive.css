@@ -115,14 +115,23 @@
   .thin:has(> .main_column) { grid-template-columns: minmax(0, 1fr); }
   .thin:has(> .main_column) > .sidebar { grid-column: 1; }
   .filter_torrents { max-width: none; }
-  /* Profile and edit profile: the site's slider script shows one panel of a horizontal strip
-     per tab. Each page's own <style> fixes #slider and panel widths (580-790px); here the
-     slider is the content width and each panel exactly as wide (.scroll is the container
-     for cqw), so a tap still slides one panel. No panel margin: the script's step is one
-     panel width either way. `body #slider` beats the page's `#slider` rules. */
-  body #slider { width: auto; }
-  body #slider .scroll { width: auto; container-type: inline-size; }
-  body #slider .scrollContainer .panel { width: 100cqw; margin: 0; }
+  /* Profile and edit profile: the site's slider script slides a horizontal strip of panels,
+     one per tab, and measures the slide with getBoundingClientRect. Under html zoom that
+     measure is 2x scrollLeft on some WebKit/Chrome builds, so taps landed on the wrong
+     panel. Here there is no strip: panels stack, only the one whose tab the script marked
+     .selected shows, so the slide has nowhere to go. Edit-profile panel ids carry a
+     `.editprofile` suffix, hence the [id] pair. !important beats the script's inline
+     widths, floats and heights; `body #slider` beats each page's own `#slider` rules. */
+  body #slider, body #slider .scroll { width: auto; }
+  body #slider .scrollContainer { width: auto !important; }
+  body #slider .scrollContainer > div { display: none; float: none !important; width: auto; margin: 0; }
+  body #slider:has(.navigation a.selected[href*="#section1"]) .scrollContainer > :is([id="section1"], [id="section1.editprofile"]),
+  body #slider:has(.navigation a.selected[href*="#section2"]) .scrollContainer > :is([id="section2"], [id="section2.editprofile"]),
+  body #slider:has(.navigation a.selected[href*="#section3"]) .scrollContainer > :is([id="section3"], [id="section3.editprofile"]),
+  body #slider:has(.navigation a.selected[href*="#section4"]) .scrollContainer > :is([id="section4"], [id="section4.editprofile"]),
+  body #slider:has(.navigation a.selected[href*="#section5"]) .scrollContainer > :is([id="section5"], [id="section5.editprofile"]),
+  body #slider:has(.navigation a.selected[href*="#section6"]) .scrollContainer > :is([id="section6"], [id="section6.editprofile"]),
+  body #slider:not(:has(.navigation a.selected)) .scrollContainer > .panel:first-child { display: block; height: auto !important; }
   body ul.navigation { display: flex; flex-wrap: wrap; gap: 2px; padding: 4px; }
   body ul.navigation li { display: contents; }
   body ul.navigation a { padding: 6px 10px; }
