@@ -26,6 +26,25 @@
   select:not([multiple]) { padding-right: 56px; background-position: right 30px center, right 20px center; background-size: 10px 10px; }
 }
 
+/* Profile page at phone widths, and wherever the avatar bar and the 792px panel don't fit
+   side by side (966px + gutters + a scrollbar): the bar stacks on top and the panels stop
+   being a sliding strip, for the reason and by the means explained at `#slider` below. */
+@media (max-width: 1020px) {
+  #content:has(> .user_profile) { display: block; }
+  body .user_profile ~ .leftbar { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: var(--gap); }
+  .user_profile ~ .leftbar > img { width: auto; max-width: 120px; border-radius: var(--radius-sm); }
+  #user .user_profile ~ .leftbar ul { padding: 0; }
+  body .midbar #slider, body .midbar #slider .scroll { width: auto; }
+  body .midbar #slider .scrollContainer { width: auto !important; }
+  body .midbar #slider .scrollContainer > div { display: none; float: none !important; width: auto; margin: 0; }
+  body .midbar #slider:has(.navigation a.selected[href*="#section1"]) #section1,
+  body .midbar #slider:has(.navigation a.selected[href*="#section2"]) #section2,
+  body .midbar #slider:has(.navigation a.selected[href*="#section3"]) #section3,
+  body .midbar #slider:has(.navigation a.selected[href*="#section4"]) #section4,
+  body .midbar #slider:has(.navigation a.selected[href*="#section5"]) #section5,
+  body .midbar #slider:not(:has(.navigation a.selected)) .scrollContainer > .panel:first-child { display: block; height: auto !important; }
+}
+
 @media (max-width: 760px) and (pointer: fine), (pointer: coarse) and (max-width: 900px) {
   /* Header: stats strip on top (one line; scrolls sideways on its own), account row
      (username, Edit, Logout | Upload, Invite, Donate as glyph buttons), then logo, donation
@@ -115,7 +134,7 @@
   .thin:has(> .main_column) { grid-template-columns: minmax(0, 1fr); }
   .thin:has(> .main_column) > .sidebar { grid-column: 1; }
   .filter_torrents { max-width: none; }
-  /* Profile and edit profile: the site's slider script slides a horizontal strip of panels,
+  /* Edit profile: the site's slider script slides a horizontal strip of panels,
      one per tab, and measures the slide with getBoundingClientRect. Under html zoom that
      measure is 2x scrollLeft on some WebKit/Chrome builds, so taps landed on the wrong
      panel. Here there is no strip: panels stack, only the one whose tab the script marked
@@ -125,26 +144,20 @@
   body #slider, body #slider .scroll { width: auto; }
   body #slider .scrollContainer { width: auto !important; }
   body #slider .scrollContainer > div { display: none; float: none !important; width: auto; margin: 0; }
-  body #slider:has(.navigation a.selected[href*="#section1"]) .scrollContainer > :is([id="section1"], [id="section1.editprofile"]),
-  body #slider:has(.navigation a.selected[href*="#section2"]) .scrollContainer > :is([id="section2"], [id="section2.editprofile"]),
-  body #slider:has(.navigation a.selected[href*="#section3"]) .scrollContainer > :is([id="section3"], [id="section3.editprofile"]),
-  body #slider:has(.navigation a.selected[href*="#section4"]) .scrollContainer > :is([id="section4"], [id="section4.editprofile"]),
-  body #slider:has(.navigation a.selected[href*="#section5"]) .scrollContainer > :is([id="section5"], [id="section5.editprofile"]),
-  body #slider:has(.navigation a.selected[href*="#section6"]) .scrollContainer > :is([id="section6"], [id="section6.editprofile"]),
+  body #slider:has(.navigation a.selected[href*="#section1"]) .scrollContainer > [id="section1.editprofile"],
+  body #slider:has(.navigation a.selected[href*="#section2"]) .scrollContainer > [id="section2.editprofile"],
+  body #slider:has(.navigation a.selected[href*="#section3"]) .scrollContainer > [id="section3.editprofile"],
+  body #slider:has(.navigation a.selected[href*="#section4"]) .scrollContainer > [id="section4.editprofile"],
+  body #slider:has(.navigation a.selected[href*="#section5"]) .scrollContainer > [id="section5.editprofile"],
+  body #slider:has(.navigation a.selected[href*="#section6"]) .scrollContainer > [id="section6.editprofile"],
   body #slider:not(:has(.navigation a.selected)) .scrollContainer > .panel:first-child { display: block; height: auto !important; }
   body ul.navigation { display: flex; flex-wrap: wrap; gap: 2px; padding: 4px; }
   body ul.navigation li { display: contents; }
   body ul.navigation a { padding: 6px 10px; }
-  body .usermenu { padding: 0; } /* profile: one border around the tabs, not two */
-  body .usermenu ul.navigation { margin: 0; border: 0; }
   #slider h2 { overflow-wrap: anywhere; }
   /* profile Statistics: the four fixed-width columns stack full width, divided like groups */
   body .statistics .floatleft { float: none; width: auto; }
   body .statistics .floatleft + .floatleft { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
-  /* profile: avatar and its links above the tabs instead of beside them */
-  body .leftbar { float: none; display: flex; align-items: center; gap: 12px; margin-bottom: var(--gap); }
-  body .leftbar img { max-width: 120px; height: auto; }
-  body .leftbar ul { margin: 0; }
   /* edit profile: label above field in every section's table (`.hide` still hides rows) */
   #slider .panel[id$=".editprofile"] table, #slider .panel[id$=".editprofile"] table > tbody { display: block; }
   #slider .panel[id$=".editprofile"] table > tbody > tr:not(.hide) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; }

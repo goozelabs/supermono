@@ -49,6 +49,40 @@ td.forum_name { width: 50%; }
 td.last_post { width: 30%; }
 td.topics, td.posts { width: 1%; text-align: right; }
 
+/* Profile page (.user_profile is the name heading, only there): avatar bar as a card beside
+   the site's fixed 792px tab panel, the pair centred. Below 1020px they stack (see
+   90-responsive.css). The page's own <style> loads after ours: `.midbar .box` insets every
+   card by 4px, and `.usermenu` draws a second frame around the tabs. */
+#content:has(> .user_profile) {
+  display: grid;
+  grid-template-columns: 162px 792px;
+  justify-content: center;
+  align-items: start;
+  gap: 0 var(--gap);
+}
+#content:has(> .user_profile) > * { grid-column: 1 / -1; }
+#content:has(> .user_profile) > .leftbar { grid-column: 1; }
+#content:has(> .user_profile) > .midbar { grid-column: 2; min-width: 0; }
+body .user_profile ~ .leftbar {
+  float: none;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  box-shadow: var(--surface-shadow);
+  overflow: hidden;
+}
+.user_profile ~ .leftbar > img { display: block; width: 100%; height: auto; }
+#user .user_profile ~ .leftbar ul { margin: 0; padding: 6px 12px; list-style: none; }
+.user_profile ~ .leftbar ul:not(:has(li)), .user_profile ~ .leftbar > .space { display: none; }
+.user_profile ~ .leftbar li:not(:has(a)) { color: var(--fg-muted); font-size: var(--fs-sm); }
+body .user_profile ~ .midbar .usermenu { padding: 0; }
+body .user_profile ~ .midbar ul.navigation { margin: 0; border: 0; }
+body .user_profile ~ .midbar ul.navigation li { display: contents; }
+body .user_profile ~ .midbar .panel > .box:has(> .head) { padding: 0; }
+.user_profile ~ .midbar .panel > .box > .head:not(:first-child) { border-top: 1px solid var(--line); }
+/* Wall: the reply form sits in a box of its own inside the tab's box (inline padding) */
+body .user_profile ~ .midbar .panel > .box > .box:has(> #quickpostform) { margin: 0; padding: 0 !important; background: none; border: 0; box-shadow: none; }
+
 /* Profile Info tab, Statistics: lists of "Label: value" lines. Label and value share one
    text node, so they can't be styled apart. Blank `li.space` rows become hairline group
    dividers; the ">" sub-rows (bonus rates, last 5 viewed) are indented and muted. */
