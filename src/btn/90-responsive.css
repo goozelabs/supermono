@@ -12,6 +12,9 @@
      don't, and 200% rendered text 2x too big on a device. */
  
   button, .button, input[type=submit], input[type=button] { min-height: 28px; }
+  /* profile Statistics: taller rows, and View / Download links that fill them */
+  body .statistics li:not(.space) { padding-block: 7px; }
+  .statistics li > a { padding-block: 7px; }
   /* iOS zooms into a focused field unless font-size x page scale >= 16, and it ignores CSS
      zoom; BTN's page scale is 0.5. So fields get font-size 32px and their own zoom of 0.5:
      they still render at 16pt but pass the check. With an effective zoom of 1, their px box
@@ -155,9 +158,8 @@
   body ul.navigation li { display: contents; }
   body ul.navigation a { padding: 6px 10px; }
   #slider h2 { overflow-wrap: anywhere; }
-  /* profile Statistics: the four fixed-width columns stack full width, divided like groups */
-  body .statistics .floatleft { float: none; width: auto; }
-  body .statistics .floatleft + .floatleft { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  /* profile Statistics: one card per row, in page order */
+  body .statistics { grid-auto-flow: row; grid-template-rows: none; }
   /* edit profile: label above field in every section's table (`.hide` still hides rows) */
   #slider .panel[id$=".editprofile"] table, #slider .panel[id$=".editprofile"] table > tbody { display: block; }
   #slider .panel[id$=".editprofile"] table > tbody > tr:not(.hide) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; }

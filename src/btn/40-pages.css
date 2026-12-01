@@ -83,19 +83,40 @@ body .user_profile ~ .midbar .panel > .box:has(> .head) { padding: 0; }
 /* Wall: the reply form sits in a box of its own inside the tab's box (inline padding) */
 body .user_profile ~ .midbar .panel > .box > .box:has(> #quickpostform) { margin: 0; padding: 0 !important; background: none; border: 0; box-shadow: none; }
 
-/* Profile Info tab, Statistics: lists of "Label: value" lines. Label and value share one
-   text node, so they can't be styled apart. Blank `li.space` rows become hairline group
-   dividers; the ">" sub-rows (bonus rates, last 5 viewed) are indented and muted. */
+/* Profile Info tab, Statistics: four floated columns of "Label: value" lines become titled
+   cards, filled down then across (columns 1-2 left, 3-4 right). Label and value share one
+   text node, so they can't be styled apart. Privacy settings drop rows, so only columns are
+   picked by position: a column with no rows left is hidden, and blank `li.space` rows
+   become hairlines only between rows. The ">" sub-rows (bonus rates, last 5 viewed) are
+   indented and muted. `body` beats the page's own `.statistics` and `.floatleft` rules. */
+body .statistics { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: minmax(0, 1fr); gap: var(--gap); padding: var(--gap); }
+.statistics > .clearboth, .statistics > .floatleft:not(:has(li:not(.space))) { display: none; }
+body .statistics > .floatleft { float: none; width: auto; padding: 8px 12px; background: var(--bg-sunken); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.statistics > .floatleft::before { display: block; margin-bottom: 4px; color: var(--fg-muted); font-size: var(--fs-sm); font-weight: 600; }
+.statistics > .floatleft:nth-child(1)::before { content: "Account"; }
+.statistics > .floatleft:nth-child(2)::before { content: "Community"; }
+.statistics > .floatleft:nth-child(3)::before { content: "Transfers"; }
+.statistics > .floatleft:nth-child(4)::before { content: "Activity"; }
 .statistics ul.nobullet { margin: 0; font-variant-numeric: tabular-nums; }
-.statistics li { padding: 1px 0; }
-.statistics li.space { height: 0; margin: 6px 0; padding: 0; border-top: 1px solid var(--line); }
-.statistics li.space + li.space { display: none; }
+body .statistics li { margin: 0; padding: 3px 0; }
+.statistics li > img { vertical-align: text-bottom; } /* On IRC status icon */
+body .statistics li.space { height: 0; margin: 5px 0; padding: 0; border-top: 1px solid var(--line); }
+.statistics li.space:first-child, .statistics li.space + li.space, .statistics li.space:not(:has(~ li:not(.space))) { display: none; }
 .statistics li:has(> a[href*="bonus.php"]) + li:not(.space),
 .statistics li:has(> a[href*="bonus.php"]) + li:not(.space) + li:not(.space),
 .statistics li:has(> a[href*="bonus.php"]) + li:not(.space) + li:not(.space) + li:not(.space) { padding-left: 12px; color: var(--fg-muted); }
 /* last 5 viewed: the ">" is the row's only text, so hide it and keep the link */
-.statistics li:has(> a[class*="permission_"]) { padding-left: 12px; font-size: 0; }
+body .statistics li:has(> a[class*="permission_"]) { padding-left: 12px; font-size: 0; }
 .statistics li:has(> a[class*="permission_"]) > a { font-size: var(--fs); }
+
+/* Achievements: equal columns, themed hairlines; unearned levels carry an inline opacity */
+.info .pad > table { width: 100%; table-layout: fixed; }
+body .info .pad > table td { width: auto; height: 46px; text-align: center; border-bottom: 1px solid var(--line); }
+body .info .pad > table td:first-child { width: 28%; text-align: left; }
+body .info .pad > table thead td { height: auto; padding: 4px 0; color: var(--fg-muted); font-size: var(--fs-sm); border-bottom-color: var(--line-strong); }
+body .info .pad > table tbody:last-child > tr:last-child > td { border-bottom: 0; }
+body .info .pad > table td img { height: 40px; }
+.info .pad > table td img[style*="opacity"] { opacity: .3 !important; filter: grayscale(1) !important; }
 
 /* Edit profile: coda-slider panels (`#slider .panel`; ids like `section4.editprofile`) are
    a fixed 580px inside an overflow:hidden strip, so anything wider is cut off. The IRC key
